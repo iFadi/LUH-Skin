@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.5.0 (2026-12-07) — Weihnachtsedition, nur Branch `xmas-edition-10`
+
+Von Hand gepflegt: Dieser Branch läuft nicht über release-please.
+
+### Features
+
+* **xmas:** Weihnachtsedition »Winterabend am Welfenschloss« für ILIAS 10 (Loginseite mit
+  Abendszene und Schneefall, unbewegte Dekoration in ILIAS)
+
+### Miscellaneous
+
+* **build:** gegen ILIAS 10.13 kompiliert
+
 ## [2.4.2](https://github.com/iFadi/LUH-Skin/compare/v2.4.1...v2.4.2) (2026-10-10)
 
 
