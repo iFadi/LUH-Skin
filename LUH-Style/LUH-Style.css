@@ -11075,13 +11075,16 @@ div.alert ul > li:before {
   overflow: hidden;
   object-fit: cover;
 }
+.il-avatar.il-avatar-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
 .il-avatar.il-avatar-letter span.abbreviation {
   font-weight: 300;
   text-transform: inherit;
   font-size: 20.5px;
   line-height: 1;
-  position: relative;
-  top: 10.25px;
 }
 .il-avatar.il-avatar-letter.il-avatar-letter-color-1 {
   background-color: #0e6252;
@@ -11226,7 +11229,6 @@ div.alert ul > li:before {
   }
   .il-avatar.il-avatar-letter span.abbreviation {
     font-size: 11.25px;
-    top: 5.625px;
   }
 }
 .il-table-presentation-viewcontrols {
@@ -17463,7 +17465,6 @@ div.ilTinyMenuSection, .il-copg-button-group {
 div.ilTinyMenuSection p, .il-copg-button-group p {
   margin-bottom: 5px;
   padding: 2px 5px;
-  background-color: rgb(93.6470588235%, 93.6470588235%, 93.6470588235%);
 }
 
 div.ilTinyMenuSection button.btn {
@@ -17584,10 +17585,6 @@ a.ilc_page_toc_PageTOCLink {
 
 a.ilc_page_toc_PageTOCLink:hover {
   color: rgb(22.5658263305%, 29.9887955182%, 39.7871148459%);
-}
-
-a.ilc_page_toc_PageTOCLink:visited {
-  color: #82639e;
 }
 
 /* --- content styles (will move to content.css) --- */
@@ -17877,7 +17874,7 @@ div.ilCOPGMediaPrint {
 #copg-editor-slate-content {
   padding: 9px 0px;
 }
-#copg-editor-slate-content p {
+#copg-editor-slate-content p:not([class^=ilc_text_block]) {
   padding: 0;
   margin: 5px 0;
 }
@@ -17976,6 +17973,7 @@ p#copg-auto-save {
 
 #ed_datatable {
   background-color: white;
+  border: 1px solid #f0f0f0;
 }
 #ed_datatable th {
   background-color: #f9f9f9;
@@ -17987,11 +17985,31 @@ p#copg-auto-save {
   width: 100%;
   border: 0;
 }
-#ed_datatable th, #ed_datatable td {
-  border: 1px solid #CCCCCC;
+#ed_datatable th .dropdown {
+  width: 100%;
+}
+#ed_datatable th {
+  cursor: pointer;
+}
+#ed_datatable th[data-copg-ed-type=data-column-head] .dropdown-menu {
+  left: 50%;
+  transform: translateX(-50%);
+}
+#ed_datatable td {
+  cursor: pointer;
+}
+#ed_datatable th:hover {
+  background-color: #f0f0f0;
+}
+#ed_datatable th:hover .btn {
+  background-color: #f0f0f0;
+}
+#ed_datatable.grid th, #ed_datatable.grid td {
+  border: 1px solid #f0f0f0;
 }
 #ed_datatable th {
   vertical-align: middle;
+  padding: 3px;
 }
 
 .copg-new-content-placeholder,

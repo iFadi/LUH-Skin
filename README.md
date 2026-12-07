@@ -7,7 +7,7 @@ Dieser Skin wurde dem [LUH-Stil](https://www.uni-hannover.de/) entsprechend ange
 ## Version
 v2.4.2 — für **ILIAS 10** <!-- x-release-please-version -->
 
-**Kompiliert gegen ILIAS `v10.12`.**
+**Kompiliert gegen ILIAS `v10.13`.**
 
 Die ausgelieferte `LUH-Style/LUH-Style.css` **enthält die delos-Basis genau dieser
 ILIAS-Version** – der Skin wird vorkompiliert aus Git deployt (siehe
@@ -29,7 +29,7 @@ ILIAS-Update daher `./update-skin.sh prod` ausführen und die neue CSS mitcommit
 
 ## 🎄 Weihnachtsedition (Branch `xmas-edition-10`)
 
-Dieser Branch ist der Skin `v2.4.2` (ILIAS 10) plus die Weihnachtsedition
+Dieser Branch ist der Skin `v2.4.2` (ILIAS 10), neu kompiliert gegen ILIAS 10.13, plus die Weihnachtsedition
 **»Winterabend am Welfenschloss«**. Er wird nicht über release-please veröffentlicht,
 sondern für die Feiertage direkt ausgerollt und danach wieder gegen den regulären Tag
 getauscht.
