@@ -44,6 +44,10 @@ $background-images-path: "#{$base-path}/assets/images/";
 @use "components/maincontrols";
 @use "settings/mainbar";
 
+// Christmas edition ("Winterabend am Welfenschloss"). Remove this line and recompile to
+// return to the regular skin. Kept last so it wins over the regular rules it replaces.
+@use "seasonal/xmas";
+
 // Custom styling
 
 // Adjust logo size

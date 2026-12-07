@@ -1,0 +1,343 @@
+// scss/seasonal/_xmas
+// ─────────────────────────────────────────────────────────────────────────────
+// Christmas edition: "Winterabend am Welfenschloss".
+//
+// The login page is the showpiece: an evening sky, the Welfenschloss with lit windows
+// and snow on its roofs, a grove of firs, and gentle snowfall. Inside ILIAS everything
+// is static and stays out of the way of the content.
+//
+// Switching the edition off = removing the single `@use "seasonal/xmas";` line in
+// LUH-Style.scss and recompiling. Nothing else in the skin depends on this file.
+//
+// Performance rules (the skin runs on every kind of device, also during exams):
+//   * Snowfall exists ONLY on the login page, as two layers. Each layer is one element
+//     with a repeating pattern of gradient dots that is moved with `transform` only, so
+//     the browser paints it once and the graphics card slides it. No JavaScript, no
+//     per-flake elements, no blur, no backdrop-filter, no animated background-position.
+//   * `prefers-reduced-motion` stops the snowfall (the flakes stay as a still pattern).
+//   * Small screens get one snow layer and a smaller scene.
+//   * The artwork is vector (images/xmas/*.svg, ~30 KB in total, see tools/xmas-art.py)
+//     plus one 140 KB bitmap of the castle that only the login page loads.
+// ─────────────────────────────────────────────────────────────────────────────
+@use "../settings/colors" as *;
+
+$xmas-night-top: #04162f;
+$xmas-night-mid: #0a3a72;
+$xmas-night-low: #2f6fae;
+$xmas-ice: #dcebf7;
+$xmas-gold: #f5c451;
+$xmas-img: "images/xmas/";
+
+// One snowflake = one soft dot. $x/$y place it inside the repeating tile.
+@function xmas-flake($x, $y, $size, $alpha: 0.9) {
+    @return radial-gradient(
+        circle at $x $y,
+        rgba(255, 255, 255, $alpha) 0,
+        rgba(255, 255, 255, $alpha) $size * 0.45,
+        rgba(255, 255, 255, 0) $size
+    );
+}
+
+// ── Login page: the evening scene ──────────────────────────────────────────
+// `.il-layout-page-content > div` is the content block above the footer; on the
+// login page it contains #luhLogin. It grows with its content, so the scene always
+// reaches down to the footer.
+.il-layout-page-content > div:has(#luhLogin) {
+    // Scene geometry as custom properties: the media queries further down only change
+    // these numbers instead of repeating the whole layer list.
+    --xmas-ground-h: 150px;                       // height of the snow hills
+    --xmas-castle-w: clamp(420px, 40vw, 760px);   // castle width (all its layers)
+    // Distance from the right edge. A length, not a percentage: a percentage would be
+    // resolved per layer and the layers would drift apart.
+    --xmas-castle-x: 3vw;
+    --xmas-castle-b: 66px;                        // distance from the bottom
+    --xmas-firs-w: clamp(300px, 29vw, 560px);
+    --xmas-firs-b: 44px;
+    --xmas-moon: 110px;
+    // The castle's own snow bank (castle-ground.svg): 1.7 castle widths wide, reaching
+    // 0.2 widths past the castle on the right, its y=18/64 line on the castle's bottom
+    // edge.
+    --xmas-bank-w: calc(var(--xmas-castle-w) * 1.7);
+    --xmas-bank-x: calc(var(--xmas-castle-x) - var(--xmas-castle-w) * 0.2);
+    --xmas-bank-b: calc(var(--xmas-castle-b) - var(--xmas-castle-w) * 0.0808);
+
+    position: relative;
+    // Own stacking context + clip, so the snow layers can never leave the scene.
+    isolation: isolate;
+    overflow: hidden;
+    // Room for the landscape below the login card. The content area is a flex column
+    // that would otherwise squeeze this block (and with it the landscape) to fit the
+    // window; on a low window the page scrolls to the footer instead.
+    padding-bottom: 200px;
+    flex-shrink: 0;
+    background-color: $xmas-night-mid;
+    // Painted top to bottom: near hill, firs, the castle's snow bank, castle (roof snow,
+    // lines, lit windows), far hill, moon, horizon haze, stars, sky.
+    background-image:
+        url("#{$xmas-img}hill-front.svg"),
+        url("#{$xmas-img}firs-night.svg"),
+        url("#{$xmas-img}castle-ground.svg"),
+        url("#{$xmas-img}castle-snow.svg"),
+        url("#{$xmas-img}welfenschloss-night.png"),
+        url("#{$xmas-img}castle-glow.svg"),
+        url("#{$xmas-img}hill-back.svg"),
+        url("#{$xmas-img}moon.svg"),
+        linear-gradient(180deg, rgba(10, 58, 114, 0) 30%, $xmas-night-mid 62%, $xmas-night-low 100%),
+        url("#{$xmas-img}stars.svg"),
+        linear-gradient(180deg, $xmas-night-top 0%, $xmas-night-mid 70%);
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat;
+    background-position:
+        left bottom,
+        left 2.5% bottom var(--xmas-firs-b),
+        right var(--xmas-bank-x) bottom var(--xmas-bank-b),
+        right var(--xmas-castle-x) bottom var(--xmas-castle-b),
+        right var(--xmas-castle-x) bottom var(--xmas-castle-b),
+        right var(--xmas-castle-x) bottom var(--xmas-castle-b),
+        left bottom,
+        right 7% top 34px,
+        0 0,
+        0 0,
+        0 0;
+    background-size:
+        100% var(--xmas-ground-h),
+        var(--xmas-firs-w) auto,
+        var(--xmas-bank-w) auto,
+        var(--xmas-castle-w) auto,
+        var(--xmas-castle-w) auto,
+        var(--xmas-castle-w) auto,
+        100% var(--xmas-ground-h),
+        var(--xmas-moon) var(--xmas-moon),
+        100% 100%,
+        480px 360px,
+        100% 100%;
+
+    // Snowfall. The layers start one tile above the scene and travel exactly one tile,
+    // which makes the loop seamless.
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-repeat: repeat;
+        will-change: transform;
+    }
+
+    // Far layer: small, dense, slow.
+    &::before {
+        top: -340px;
+        background-image:
+            xmas-flake(24px, 40px, 3px, 0.75),
+            xmas-flake(118px, 96px, 2.5px, 0.6),
+            xmas-flake(210px, 22px, 3px, 0.7),
+            xmas-flake(300px, 150px, 2.5px, 0.6),
+            xmas-flake(62px, 210px, 3px, 0.7),
+            xmas-flake(170px, 262px, 2.5px, 0.55),
+            xmas-flake(268px, 300px, 3px, 0.7);
+        background-size: 340px 340px;
+        animation: luh-xmas-snow-far 34s linear infinite;
+    }
+
+    // Near layer: larger, sparse, faster.
+    &::after {
+        top: -560px;
+        background-image:
+            xmas-flake(60px, 80px, 6px),
+            xmas-flake(310px, 30px, 5px, 0.85),
+            xmas-flake(470px, 250px, 6.5px),
+            xmas-flake(180px, 340px, 5px, 0.85),
+            xmas-flake(400px, 480px, 6px);
+        background-size: 560px 560px;
+        animation: luh-xmas-snow-near 19s linear infinite;
+    }
+
+    // Keep the page content above the snow.
+    > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    // ── The login card in the scene ────────────────────────────────────────
+    #luhLogin {
+        position: relative;
+        margin-top: 34px;
+        // Opaque instead of the translucent blue: text must stay as readable as ever,
+        // and the scene must not shine through the card.
+        background-color: #f7fafd;
+        box-shadow:
+            0 2px 6px rgba(2, 14, 34, 0.25),
+            0 22px 60px rgba(2, 14, 34, 0.45);
+
+        &:hover {
+            box-shadow:
+                0 2px 6px rgba(2, 14, 34, 0.25),
+                0 22px 60px rgba(2, 14, 34, 0.5);
+        }
+
+        // Snow lying on the card.
+        &::before {
+            content: "";
+            position: absolute;
+            left: -7px;
+            right: -7px;
+            top: -22px;
+            height: 44px;
+            pointer-events: none;
+            background: url("#{$xmas-img}snowcap.svg") no-repeat center / 100% 100%;
+        }
+
+        // Greeting below the card. Decorative, so it lives in CSS; German is the
+        // fallback for every interface language except English (see _login.scss).
+        &::after {
+            content: "Frohe Festtage und einen guten Start ins neue Jahr";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 100%;
+            margin-top: 26px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: $xmas-ice;
+            pointer-events: none;
+        }
+    }
+}
+
+html:lang(en) .il-layout-page-content > div:has(#luhLogin) #luhLogin::after {
+    content: "Season\2019s greetings and a happy new year";
+}
+
+@keyframes luh-xmas-snow-far {
+    to {
+        transform: translate3d(0, 340px, 0);
+    }
+}
+
+@keyframes luh-xmas-snow-near {
+    to {
+        transform: translate3d(0, 560px, 0);
+    }
+}
+
+// People who asked their system for less motion get a still winter picture.
+@media (prefers-reduced-motion: reduce) {
+    .il-layout-page-content > div:has(#luhLogin)::before,
+    .il-layout-page-content > div:has(#luhLogin)::after {
+        animation: none;
+    }
+}
+
+// Low windows (small laptops): a smaller landscape, so the castle stands below the
+// card instead of behind it. The greeting goes, it would sit on the castle.
+@media (max-height: 820px) {
+    .il-layout-page-content > div:has(#luhLogin) {
+        --xmas-ground-h: 120px;
+        --xmas-castle-w: clamp(340px, 30vw, 440px);
+        --xmas-castle-b: 52px;
+        --xmas-firs-w: clamp(260px, 24vw, 380px);
+        --xmas-firs-b: 34px;
+        padding-bottom: 180px;
+
+        #luhLogin::after {
+            display: none;
+        }
+    }
+}
+
+// Small screens: one snow layer, a small castle in the middle, no firs and no moon.
+@media (max-width: 768px) {
+    .il-layout-page-content > div:has(#luhLogin) {
+        --xmas-ground-h: 100px;
+        --xmas-castle-w: 300px;
+        --xmas-castle-x: calc((100vw - 300px) / 2);
+        --xmas-castle-b: 44px;
+        --xmas-firs-w: 0px;
+        --xmas-moon: 0px;
+        padding-bottom: 190px;
+
+        &::after {
+            display: none;
+        }
+
+        // The snow on the card is stretched to the card width; on a narrow card it
+        // would get too thick.
+        #luhLogin::before {
+            top: -15px;
+            height: 30px;
+        }
+
+        #luhLogin::after {
+            display: none;
+        }
+    }
+}
+
+// ── Inside ILIAS: static decoration only ───────────────────────────────────
+
+// Content background: the castle as always, plus a grove of snowy firs on the left,
+// drawn in the same light-blue line style.
+.il-layout-page-content > #mainspacekeeper:not(:has(#luhLogin)) {
+    background-image:
+        url("images/Strichzeichung_Welfenschloss_inverted.png"),
+        url("#{$xmas-img}firs-day.svg");
+    background-repeat: no-repeat, no-repeat;
+    background-position: right bottom, left 12px bottom;
+    background-size: auto, 300px auto;
+}
+
+// Breadcrumb bar: a string of lights along its lower edge. (The regular skin paints the
+// castle into every direct child of the content area, so a slice of it also showed up
+// in this bar; the background set here replaces that.)
+.il-layout-page-content > div.breadcrumbs {
+    padding-bottom: 13px;
+    background: url("#{$xmas-img}lights.svg") repeat-x left bottom / 144px 16px;
+}
+
+// Footer: a snow bank on its top edge.
+footer.c-maincontrols__footer {
+    position: relative;
+    padding-top: 14px;
+
+    &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -1px;
+        height: 24px;
+        pointer-events: none;
+        background: url("#{$xmas-img}drift.svg") repeat-x left top / 640px 24px;
+    }
+}
+
+// Header logo: a little snow on top.
+.il-logo {
+    position: relative;
+
+    &::after {
+        content: "";
+        position: absolute;
+        left: -1px;
+        top: 0;
+        width: 42px;
+        height: 18px;
+        pointer-events: none;
+        background: url("#{$xmas-img}logo-cap.svg") no-repeat left top / 42px 18px;
+    }
+}
+
+// Nothing of this belongs on paper.
+@media print {
+    .il-layout-page-content > div:has(#luhLogin)::before,
+    .il-layout-page-content > div:has(#luhLogin)::after,
+    footer.c-maincontrols__footer::before,
+    .il-logo::after {
+        display: none;
+    }
+}

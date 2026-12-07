@@ -27,6 +27,55 @@ ILIAS-Update daher `./update-skin.sh prod` ausführen und die neue CSS mitcommit
 
 ---
 
+## 🎄 Weihnachtsedition (Branch `xmas-edition-10`)
+
+Dieser Branch ist der Skin `v2.4.2` (ILIAS 10) plus die Weihnachtsedition
+**»Winterabend am Welfenschloss«**. Er wird nicht über release-please veröffentlicht,
+sondern für die Feiertage direkt ausgerollt und danach wieder gegen den regulären Tag
+getauscht.
+
+![Loginseite der Weihnachtsedition](screenshots/xmas-2026-login.png)
+![ILIAS-Seite der Weihnachtsedition](screenshots/xmas-2026-inside.png)
+
+**Was sie macht**
+
+* **Loginseite:** Abendhimmel mit Sternen und Mond, das Welfenschloss mit erleuchteten
+  Fenstern und Schnee auf den Dächern, eine Tannengruppe, Schnee auf der Loginkarte,
+  ein Gruß unter der Karte (deutsch/englisch) und leiser Schneefall.
+* **In ILIAS:** nur Unbewegtes – Tannen neben dem Welfenschloss, eine Lichterkette unter
+  der Breadcrumb-Leiste, eine Schneewehe auf dem Footer, etwas Schnee auf dem Logo.
+
+**Leistung und Barrierefreiheit**
+
+* Schneefall gibt es **nur auf der Loginseite**: zwei Ebenen, jede ein einziges Element
+  mit einem sich wiederholenden Punktmuster, das ausschließlich per `transform` bewegt
+  wird. Kein JavaScript, keine Einzelflocken, kein Weichzeichner.
+* Wer im Betriebssystem »Bewegung reduzieren« eingestellt hat, sieht ein stehendes Bild.
+* Kleine Bildschirme bekommen eine Schneeebene und eine kleinere Szene.
+* Die Grafiken sind Vektoren (`LUH-Style/images/xmas/*.svg`, zusammen rund 30 KB) plus
+  eine Bitmap des Schlosses (140 KB), die nur die Loginseite lädt.
+* Texte, Kontraste und Bedienelemente bleiben unverändert; die Loginkarte ist deckend.
+
+**Ein- und ausschalten**
+
+Die ganze Edition hängt an einer Zeile in `LUH-Style/scss/LUH-Style.scss`:
+
+```scss
+@use "seasonal/xmas";
+```
+
+Zeile entfernen und mit `./update-skin.sh prod` neu kompilieren ergibt wieder den
+regulären Skin. Im Betrieb ist es einfacher, den ausgerollten Stand zu wechseln
+(dieser Branch ↔ Tag `v2.4.2`).
+
+**Grafiken ändern**
+
+Alle Vektorgrafiken erzeugt `python3 tools/xmas-art.py` (Farben und Formen stehen dort);
+das Skript nennt am Ende auch den ImageMagick-Aufruf für die Nachtfassung des Schlosses.
+Die Regeln stehen in `LUH-Style/scss/seasonal/_xmas.scss`.
+
+---
+
 ## 📸 Screenshot
 ![Screenshot](screenshots/luh-skin-release_10-1.png)
 
