@@ -22515,6 +22515,14 @@ footer.c-maincontrols__footer::before {
   background: url("images/xmas/drift.svg") repeat-x left top/640px 24px;
 }
 
+@media (min-width: 993px) {
+  .il-layout-page:not(:has(#luhLogin)) footer.c-maincontrols__footer {
+    background-image: url("images/xmas/footer-stocking.svg"), url("images/xmas/footer-cane.svg"), url("images/xmas/footer-bauble.svg"), url("images/xmas/footer-wreath.svg"), url("images/xmas/footer-stocking-green.svg");
+    background-repeat: no-repeat;
+    background-size: 36px 40px;
+    background-position: left 44% bottom 22px, left 56.5% bottom 34px, left 66.5% bottom 26px, left 81% bottom 38px, left 89.5% bottom 24px;
+  }
+}
 .il-logo {
   position: relative;
 }
@@ -22530,6 +22538,9 @@ footer.c-maincontrols__footer::before {
 }
 
 @media print {
+  footer.c-maincontrols__footer {
+    background-image: none;
+  }
   .il-layout-page-content > div:has(#luhLogin)::before,
   .il-layout-page-content > div:has(#luhLogin)::after,
   footer.c-maincontrols__footer::before,

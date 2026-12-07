@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5.2 (2026-12-07) — Weihnachtsedition, nur Branch `xmas-edition-10`
+
+### Features
+
+* **xmas:** fünf kleine Dekorationen im Footer innerhalb von ILIAS (roter Strumpf,
+  Zuckerstange, goldene Kugel, Kranz, grüner Strumpf), nicht auf der Loginseite
+
 ## 2.5.1 (2026-12-07) — Weihnachtsedition, nur Branch `xmas-edition-10`
 
 ### Bug Fixes

@@ -318,6 +318,76 @@ def logo_cap() -> str:
     return svg(40, 17, body, 'overflow="visible"')
 
 
+XMAS_RED = "#c23b2e"
+XMAS_GREEN = "#2f7d4f"
+XMAS_GREEN_DARK = "#225f3b"
+
+
+def placed(body: str, x: float, y: float, rot: float = 0, scale: float = 1) -> str:
+    """Put a drawing made around its own origin at (x, y), turned and scaled."""
+    return f'<g transform="translate({n(x)} {n(y)}) rotate({n(rot)}) scale({n(scale)})">{body}</g>'
+
+
+def wreath(r: float) -> str:
+    """Fir wreath seen from the front: green ring, berries, a red bow on top."""
+    body = f'<circle r="{n(r)}" fill="none" stroke="{XMAS_GREEN_DARK}" stroke-width="{n(r * .46)}"/>'
+    body += (f'<circle r="{n(r)}" fill="none" stroke="{XMAS_GREEN}" stroke-width="{n(r * .3)}" '
+             f'stroke-dasharray="{n(r * .34)} {n(r * .2)}"/>')
+    for bx, by in [(-.72, .68), (.95, .28), (-.98, -.22), (.5, .86)]:
+        body += f'<circle cx="{n(bx * r)}" cy="{n(by * r)}" r="{n(r * .13)}" fill="{XMAS_RED}"/>'
+    b = r * .5
+    body += (f'<path d="M0,{n(-r)} C{n(-b * 1.7)},{n(-r - b * 1.2)} {n(-b * 1.9)},{n(-r + b * .5)} 0,{n(-r)} '
+             f'C{n(b * 1.7)},{n(-r - b * 1.2)} {n(b * 1.9)},{n(-r + b * .5)} 0,{n(-r)}Z" fill="{XMAS_RED}"/>')
+    body += (f'<path d="M0,{n(-r)} L{n(-b * .7)},{n(-r + b * 1.5)} M0,{n(-r)} L{n(b * .7)},{n(-r + b * 1.5)}" '
+             f'stroke="{XMAS_RED}" stroke-width="{n(r * .16)}" stroke-linecap="round"/>')
+    body += f'<circle cy="{n(-r)}" r="{n(r * .15)}" fill="#9c2a20"/>'
+    return body
+
+
+def stocking(colour: str, stripe: str) -> str:
+    """Christmas stocking, about 20 wide and 30 high around its middle."""
+    body = (f'<path d="M-6,-10 H3 V2 Q3,4 5,5 L9,7 Q12,9 10,12 Q9,13.5 6,13 L-3,12 Q-7,11 -6,6Z" '
+            f'fill="{colour}"/>')
+    body += f'<path d="M-6,-5.5 H3 M-6,-2 H3" stroke="{stripe}" stroke-width="1.4"/>'
+    body += f'<path d="M6.6,13 Q9.4,13.4 10.2,11.6 Q11.4,9.6 9.6,7.6 Q8.6,10.6 6.6,13Z" fill="{stripe}"/>'
+    body += f'<rect x="-7.5" y="-15" width="12" height="6" rx="1.6" fill="{SNOW}"/>'
+    body += f'<path d="M2.5,-15 q3,-3.4 4.4,0" fill="none" stroke="{colour}" stroke-width="1.1"/>'
+    return body
+
+
+def candy_cane() -> str:
+    cane = "M-4,13 V-6 Q-4,-12 1,-12 Q6,-12 6,-6"
+    return (f'<path d="{cane}" fill="none" stroke="{SNOW}" stroke-width="4.2" stroke-linecap="round"/>'
+            f'<path d="{cane}" fill="none" stroke="{XMAS_RED}" stroke-width="4.2" '
+            f'stroke-dasharray="3 3.4" stroke-dashoffset="1"/>')
+
+
+def bauble(r: float, colour: str) -> str:
+    """Tree bauble with its little cap, hanger loop and a highlight."""
+    return (f'<circle cy="{n(-r - 3.4)}" r="1.5" fill="none" stroke="#b8862b" stroke-width=".8"/>'
+            f'<rect x="-2" y="{n(-r - 2.4)}" width="4" height="3" rx=".7" fill="#b8862b"/>'
+            f'<circle r="{n(r)}" fill="{colour}"/>'
+            f'<path d="M{n(-r * .86)},{n(r * .3)} A{n(r)},{n(r)} 0 0 0 {n(r * .86)},{n(r * .3)} '
+            f'A{n(r * 1.5)},{n(r * 1.5)} 0 0 1 {n(-r * .86)},{n(r * .3)}Z" fill="#000000" opacity=".1"/>'
+            f'<circle cx="{n(-r * .34)}" cy="{n(-r * .36)}" r="{n(r * .24)}" fill="{SNOW}" opacity=".7"/>')
+
+
+def footer_item(name: str) -> str:
+    """One small decoration for the footer inside ILIAS, drawn around the middle of a
+    36x40 box. The stylesheet places five different ones, each exactly once."""
+    body = {
+        "wreath": lambda: placed(wreath(12), 0, 3),
+        "stocking": lambda: placed(stocking(XMAS_RED, SNOW), -1, 2, rot=-12),
+        "cane": lambda: placed(candy_cane(), -1, 0, rot=24),
+        "bauble": lambda: placed(bauble(8, GOLD), 0, 3),
+        "stocking-green": lambda: placed(stocking(XMAS_GREEN, SNOW), -1, 2, rot=13),
+    }[name]()
+    return svg(36, 40, body).replace('viewBox="0 0 36 40"', 'viewBox="-18 -20 36 40"')
+
+
+FOOTER_ITEMS = ("wreath", "stocking", "cane", "bauble", "stocking-green")
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     files = {
@@ -336,6 +406,7 @@ def main() -> None:
         "drift.svg": drift(),
         "lights.svg": lights(),
         "logo-cap.svg": logo_cap(),
+        **{f"footer-{name}.svg": footer_item(name) for name in FOOTER_ITEMS},
     }
     for name, content in files.items():
         (OUT / name).write_text(content, encoding="utf-8")
