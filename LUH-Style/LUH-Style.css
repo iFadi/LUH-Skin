@@ -22476,6 +22476,15 @@ html:lang(en) .il-layout-page-content > div:has(#luhLogin) #luhLogin::after {
     display: none;
   }
 }
+@media (min-width: 769px) {
+  .il-layout-page:has(#luhLogin) .il-maincontrols-mainbar {
+    background: linear-gradient(180deg, #04162f 0%, #0a3a72 100%);
+  }
+  .il-layout-page:has(#luhLogin) .il-maincontrols-mainbar .il-mainbar-triggers .btn-bulky:not(:hover):not(:focus-visible):not(.engaged),
+  .il-layout-page:has(#luhLogin) .il-maincontrols-mainbar .il-mainbar-triggers .il-link.link-bulky:not(:hover):not(:focus-visible):not(.engaged) {
+    background: transparent;
+  }
+}
 .il-layout-page-content > #mainspacekeeper:not(:has(#luhLogin)) {
   --xmas-castle-w: clamp(200px, 52vw, 569px);
   --xmas-firs-w: clamp(110px, 30vw, 357px);

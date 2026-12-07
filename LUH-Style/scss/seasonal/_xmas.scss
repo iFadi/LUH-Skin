@@ -283,6 +283,21 @@ html:lang(en) .il-layout-page-content > div:has(#luhLogin) #luhLogin::after {
 // Content background. The castle as always, now with snow on its roofs and light in
 // its windows; on the left a grove of snowy firs in the same light-blue line style,
 // the tallest one decorated, with a snowman beside it.
+// Login page, desktop: the menu bar on the left stands right beside the night sky. In
+// its regular flat blue it reads as a strip of its own (lighter than the sky at the
+// top), so here it takes the sky's own colours. Hover and the open entry keep their
+// regular white; inside ILIAS the bar is untouched.
+@media (min-width: 769px) {
+    .il-layout-page:has(#luhLogin) .il-maincontrols-mainbar {
+        background: linear-gradient(180deg, $xmas-night-top 0%, $xmas-night-mid 100%);
+
+        .il-mainbar-triggers .btn-bulky:not(:hover):not(:focus-visible):not(.engaged),
+        .il-mainbar-triggers .il-link.link-bulky:not(:hover):not(:focus-visible):not(.engaged) {
+            background: transparent;
+        }
+    }
+}
+
 // The castle bitmap is 569x193; its two overlays are drawn in the same coordinates and
 // get the same size and position, so they stay registered.
 // Both groups shrink with the window (together at most 82% of its width), so on a

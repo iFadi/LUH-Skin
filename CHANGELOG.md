@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5.1 (2026-12-07) — Weihnachtsedition, nur Branch `xmas-edition-10`
+
+### Bug Fixes
+
+* **xmas:** Schloss und Tannen werden auf langen Seiten nicht mehr vom Inhalt verdeckt
+* **xmas:** die Menüleiste links übernimmt auf der Loginseite die Farben des Nachthimmels
+
 ## 2.5.0 (2026-12-07) — Weihnachtsedition, nur Branch `xmas-edition-10`
 
 Von Hand gepflegt: Dieser Branch läuft nicht über release-please.
