@@ -22483,11 +22483,7 @@ html:lang(en) .il-layout-page-content > div:has(#luhLogin) #luhLogin::after {
   background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
   background-position: right bottom, right bottom, right bottom, left 12px bottom;
   background-size: var(--xmas-castle-w) auto, var(--xmas-castle-w) auto, var(--xmas-castle-w) auto, var(--xmas-firs-w) auto;
-}
-@media (max-width: 1100px) {
-  .il-layout-page-content > #mainspacekeeper:not(:has(#luhLogin)) {
-    padding-bottom: calc(var(--xmas-castle-w) * 0.34 - 50px);
-  }
+  padding-bottom: calc(var(--xmas-castle-w) * 0.34 - 50px);
 }
 
 .il-layout-page-content > div.breadcrumbs {

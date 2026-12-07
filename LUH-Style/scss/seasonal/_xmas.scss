@@ -304,12 +304,11 @@ html:lang(en) .il-layout-page-content > div:has(#luhLogin) #luhLogin::after {
         var(--xmas-castle-w) auto,
         var(--xmas-firs-w) auto;
 
-    // On tablets and phones the content boxes fill the whole width and would cover the
-    // little scene. Leave it its own strip above the footer (the castle is 0.34 times
-    // as high as wide; the page already keeps 60px free at the bottom).
-    @media (max-width: 1100px) {
-        padding-bottom: calc(var(--xmas-castle-w) * 0.34 - 50px);
-    }
+    // Leave the scene its own strip above the footer. Without it a long page (a course
+    // with many entries, the dashboard) runs right down to the footer and covers the
+    // castle's towers and the tree tops. The castle is 0.34 times as high as wide; the
+    // page already keeps 60px free at the bottom.
+    padding-bottom: calc(var(--xmas-castle-w) * 0.34 - 50px);
 }
 
 // Breadcrumb bar: a string of lights along its lower edge. (The regular skin paints the
