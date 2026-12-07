@@ -22459,10 +22459,17 @@ html:lang(en) .il-layout-page-content > div:has(#luhLogin) #luhLogin::after {
   }
 }
 .il-layout-page-content > #mainspacekeeper:not(:has(#luhLogin)) {
-  background-image: url("images/Strichzeichung_Welfenschloss_inverted.png"), url("images/xmas/firs-day.svg");
-  background-repeat: no-repeat, no-repeat;
-  background-position: right bottom, left 12px bottom;
-  background-size: auto, 300px auto;
+  --xmas-castle-w: clamp(200px, 52vw, 569px);
+  --xmas-firs-w: clamp(110px, 30vw, 357px);
+  background-image: url("images/xmas/castle-snow-day.svg"), url("images/Strichzeichung_Welfenschloss_inverted.png"), url("images/xmas/castle-glow-day.svg"), url("images/xmas/firs-day.svg");
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  background-position: right bottom, right bottom, right bottom, left 12px bottom;
+  background-size: var(--xmas-castle-w) auto, var(--xmas-castle-w) auto, var(--xmas-castle-w) auto, var(--xmas-firs-w) auto;
+}
+@media (max-width: 1100px) {
+  .il-layout-page-content > #mainspacekeeper:not(:has(#luhLogin)) {
+    padding-bottom: calc(var(--xmas-castle-w) * 0.34 - 50px);
+  }
 }
 
 .il-layout-page-content > div.breadcrumbs {

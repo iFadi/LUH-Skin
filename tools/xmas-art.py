@@ -86,8 +86,53 @@ def star(cx: float, cy: float, r: float, colour: str) -> str:
     )
 
 
+def snowflake(cx: float, cy: float, r: float, colour: str, opacity: float = .8) -> str:
+    """Drawn six-armed snowflake (three crossing strokes with small barbs)."""
+    import math
+    d = ""
+    for k in range(6):
+        ang = math.radians(60 * k + 30)
+        ux, uy = math.cos(ang), math.sin(ang)
+        d += f"M{n(cx)},{n(cy)}L{n(cx + ux * r)},{n(cy + uy * r)}"
+        bx, by = cx + ux * r * .58, cy + uy * r * .58
+        for side in (1, -1):
+            a2 = ang + side * math.radians(55)
+            d += f"M{n(bx)},{n(by)}L{n(bx + math.cos(a2) * r * .32)},{n(by + math.sin(a2) * r * .32)}"
+    return (f'<path d="{d}" fill="none" stroke="{colour}" stroke-width=".9" '
+            f'stroke-linecap="round" opacity="{opacity}"/>')
+
+
+def snowman(cx: float, base: float) -> str:
+    """Small snowman in the line style of the day scene, with a LUH-blue scarf."""
+    line = "#7fa6cc"
+    body_y, mid_y, head_y = base - 16, base - 41, base - 59.5
+    parts = [
+        # twig arms first, so the body overlaps their inner ends
+        f'<path d="M{n(cx - 10)},{n(mid_y)} l-17,-9 m5,2.6 l-4,-6 m-1,3.4 l-6,1.5" fill="none" stroke="#8a6a4a" stroke-width="1.3" stroke-linecap="round"/>',
+        f'<path d="M{n(cx + 10)},{n(mid_y)} l17,-11 m-5,3.2 l5,-5 m-1,2.4 l6,.5" fill="none" stroke="#8a6a4a" stroke-width="1.3" stroke-linecap="round"/>',
+        f'<circle cx="{n(cx)}" cy="{n(body_y)}" r="16.5" fill="{SNOW}" stroke="{line}" stroke-width="1.2"/>',
+        f'<circle cx="{n(cx)}" cy="{n(mid_y)}" r="12" fill="{SNOW}" stroke="{line}" stroke-width="1.2"/>',
+        f'<circle cx="{n(cx)}" cy="{n(head_y)}" r="8.6" fill="{SNOW}" stroke="{line}" stroke-width="1.2"/>',
+        # scarf
+        f'<path d="M{n(cx - 8.6)},{n(head_y + 6.2)} q8.6,5.4 17.2,0 l.8,3.6 q-9.4,5.6 -18.8,0Z" fill="{LUH_BLUE}"/>',
+        f'<path d="M{n(cx + 4)},{n(head_y + 9.4)} l4.6,1 l-1.6,12.5 l-5,-1.2Z" fill="{LUH_BLUE}"/>',
+        # top hat
+        f'<rect x="{n(cx - 9.5)}" y="{n(head_y - 8.6)}" width="19" height="2.4" rx="1.2" fill="{DARK_BLUE}"/>',
+        f'<rect x="{n(cx - 6)}" y="{n(head_y - 19.5)}" width="12" height="11.5" rx="1" fill="{DARK_BLUE}"/>',
+        f'<rect x="{n(cx - 6)}" y="{n(head_y - 11.6)}" width="12" height="2.2" fill="{LUH_GREEN}"/>',
+        # face and buttons
+        f'<circle cx="{n(cx - 3)}" cy="{n(head_y - 1.8)}" r="1" fill="{DARK_BLUE}"/>',
+        f'<circle cx="{n(cx + 3)}" cy="{n(head_y - 1.8)}" r="1" fill="{DARK_BLUE}"/>',
+        f'<path d="M{n(cx)},{n(head_y + .2)} l8.5,1.6 l-8.5,1.5Z" fill="#e8882f"/>',
+        f'<circle cx="{n(cx)}" cy="{n(mid_y - 2)}" r="1.1" fill="{DARK_BLUE}"/>',
+        f'<circle cx="{n(cx)}" cy="{n(mid_y + 4)}" r="1.1" fill="{DARK_BLUE}"/>',
+    ]
+    return "".join(parts)
+
+
 def firs(night: bool) -> str:
-    """A small grove. The tallest tree carries a star and a few candle lights."""
+    """A small grove. The tallest tree is the Christmas tree: a star on top and candle
+    lights (night) or baubles (day). The day version adds a snowman and a few snowflakes."""
     # (centre x, base y, height, width, tiers), painted back to front.
     grove = [
         (70, 196, 120, 62, 4), (330, 198, 105, 56, 4), (430, 204, 78, 44, 3),
@@ -95,16 +140,27 @@ def firs(night: bool) -> str:
         (30, 212, 70, 40, 3), (205, 214, 62, 36, 3),
     ]
     body = "".join(fir(*tree, night) for tree in grove)
+    spots = [(141, 78), (160, 96), (136, 118), (166, 136), (128, 158), (171, 172), (150, 150)]
     if night:
         body += star(150, 31, 9, GOLD)
         body += f'<circle cx="150" cy="31" r="15" fill="{GOLD}" opacity=".18"/>'
-        for x, y in [(141, 78), (160, 96), (136, 118), (166, 136), (128, 158), (171, 172), (150, 150)]:
+        for x, y in spots:
             body += f'<circle cx="{x}" cy="{y}" r="2.1" fill="{GOLD}"/>'
             body += f'<circle cx="{x}" cy="{y}" r="5" fill="{GOLD}" opacity=".22"/>'
-    else:
-        body += star(150, 31, 8, LINE_DAY)
-        body += f'<path d="M0,214 Q120,206 240,213 T470,212" fill="none" stroke="{LINE_DAY}" stroke-width="1"/>'
-    return svg(470, 220, body)
+        return svg(470, 220, body)
+
+    # Day scene (inside ILIAS, on white).
+    body += f'<circle cx="150" cy="31" r="13" fill="{GOLD}" opacity=".2"/>'
+    body += star(150, 31, 9.5, "#f2b632")
+    colours = ["#f2b632", LUH_GREEN, "#5f9bd1", "#f2b632", "#5f9bd1", LUH_GREEN, "#f2b632"]
+    for (x, y), colour in zip(spots, colours):
+        body += f'<circle cx="{x}" cy="{y}" r="3" fill="{colour}" stroke="#fff" stroke-width=".6"/>'
+    # snow line the scene stands on, running past the snowman
+    body += f'<path d="M0,214 Q120,206 240,213 T470,212 T560,214" fill="none" stroke="{LINE_DAY}" stroke-width="1"/>'
+    body += snowman(505, 213)
+    for x, y, r in [(40, 70, 6), (250, 44, 7), (322, 70, 4.5), (398, 96, 5.5), (462, 60, 6.5), (530, 110, 4.5), (96, 34, 4.5)]:
+        body += snowflake(x, y, r, LINE_DAY)
+    return svg(560, 220, body)
 
 
 def hill(front: bool) -> str:
@@ -144,12 +200,15 @@ def stars() -> str:
     return svg(480, 360, body)
 
 
-def castle_glow() -> str:
-    """Lit windows, in the coordinate system of the 569x193 castle drawing."""
+def castle_glow(day: bool = False) -> str:
+    """Lit windows, in the coordinate system of the 569x193 castle drawing. The day
+    version (inside ILIAS, on white) is a deeper gold with a firmer core, otherwise the
+    light would wash out on the white page."""
+    colour, core, mid = ("#f0aa1e", ".9", ".5") if day else (GOLD, ".95", ".45")
     body = (
-        f'<defs><radialGradient id="g"><stop offset="0" stop-color="{GOLD}" stop-opacity=".95"/>'
-        f'<stop offset=".45" stop-color="{GOLD}" stop-opacity=".45"/>'
-        f'<stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient></defs>'
+        f'<defs><radialGradient id="g"><stop offset="0" stop-color="{colour}" stop-opacity="{core}"/>'
+        f'<stop offset=".45" stop-color="{colour}" stop-opacity="{mid}"/>'
+        f'<stop offset="1" stop-color="{colour}" stop-opacity="0"/></radialGradient></defs>'
     )
     upper = [207, 257, 287, 325, 385, 405, 455, 507]          # arched windows, upper floor
     for x in upper:
@@ -162,20 +221,25 @@ def castle_glow() -> str:
     return svg(569, 193, body)
 
 
-def castle_snow() -> str:
+def castle_snow(day: bool = False) -> str:
     """Snow lying on the roofs, same coordinate system as the castle drawing. Thin,
-    slightly uneven strokes: it should read as a dusting, not as white bars."""
+    slightly uneven strokes: it should read as a dusting, not as white bars. On the white
+    page (day) each stroke gets a light-blue outline, or it would be invisible."""
     def lay(points: str, width: float, opacity: float = .95) -> str:
-        return (f'<path d="{points}" fill="none" stroke="{SNOW}" stroke-width="{width}" '
-                f'stroke-linecap="round" stroke-linejoin="round" opacity="{opacity}"/>')
+        common = 'fill="none" stroke-linecap="round" stroke-linejoin="round"'
+        white = f'<path d="{points}" {common} stroke="{SNOW}" stroke-width="{width}" opacity="{1 if day else opacity}"/>'
+        if not day:
+            return white
+        return f'<path d="{points}" {common} stroke="{LINE_DAY}" stroke-width="{width + 1.6}"/>' + white
+    grow = 1.0 if day else 0.0   # a touch fuller on white
     body = (
-        lay("M342,3.5 Q349,1 356,2.5 T370,3.5", 3.2)                     # tower crown
-        + lay("M246,93.5 Q262,91.5 278,93 T310,92.5 T332,93.5", 2.2)     # main roof, left
-        + lay("M380,93.5 Q398,91.5 416,93 T452,92.5 T496,93.5", 2.2)     # main roof, right
-        + lay("M212,75 Q224,72.5 236,75", 2.4)                           # left corner tower
-        + lay("M507,80 Q518,77 530,80", 2.2)                             # right turret
-        + lay("M8,128.5 L38,117.5 L70,127.5", 2.2)                       # gatehouse gable
-        + lay("M86,156 Q110,154.5 134,155.8 T184,156", 1.8, .85)         # arcade
+        lay("M342,3.5 Q349,1 356,2.5 T370,3.5", 3.2 + grow)                    # tower crown
+        + lay("M246,93.5 Q262,91.5 278,93 T310,92.5 T332,93.5", 2.2 + grow)    # main roof, left
+        + lay("M380,93.5 Q398,91.5 416,93 T452,92.5 T496,93.5", 2.2 + grow)    # main roof, right
+        + lay("M212,75 Q224,72.5 236,75", 2.4 + grow)                          # left corner tower
+        + lay("M507,80 Q518,77 530,80", 2.2 + grow)                            # right turret
+        + lay("M8,128.5 L38,117.5 L70,127.5", 2.2 + grow)                      # gatehouse gable
+        + lay("M86,156 Q110,154.5 134,155.8 T184,156", 1.8 + grow, .85)        # arcade
     )
     return svg(569, 193, body)
 
@@ -265,6 +329,8 @@ def main() -> None:
         "stars.svg": stars(),
         "castle-glow.svg": castle_glow(),
         "castle-snow.svg": castle_snow(),
+        "castle-glow-day.svg": castle_glow(day=True),
+        "castle-snow-day.svg": castle_snow(day=True),
         "castle-ground.svg": castle_ground(),
         "snowcap.svg": snowcap(),
         "drift.svg": drift(),

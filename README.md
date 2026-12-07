@@ -42,8 +42,11 @@ getauscht.
 * **Loginseite:** Abendhimmel mit Sternen und Mond, das Welfenschloss mit erleuchteten
   Fenstern und Schnee auf den Dächern, eine Tannengruppe, Schnee auf der Loginkarte,
   ein Gruß unter der Karte (deutsch/englisch) und leiser Schneefall.
-* **In ILIAS:** nur Unbewegtes – Tannen neben dem Welfenschloss, eine Lichterkette unter
-  der Breadcrumb-Leiste, eine Schneewehe auf dem Footer, etwas Schnee auf dem Logo.
+* **In ILIAS:** nur Unbewegtes – das Welfenschloss mit erleuchteten Fenstern und Schnee
+  auf den Dächern, daneben eine Tannengruppe mit geschmücktem Weihnachtsbaum und
+  Schneemann, eine Lichterkette unter der Breadcrumb-Leiste, eine Schneewehe auf dem
+  Footer, etwas Schnee auf dem Logo. Auf Tablets und Smartphones werden Schloss und
+  Tannen kleiner und bekommen einen eigenen Streifen über dem Footer.
 
 **Leistung und Barrierefreiheit**
 
