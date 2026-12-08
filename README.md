@@ -5,7 +5,7 @@ Dieser Skin wurde dem [LUH-Stil](https://www.uni-hannover.de/) entsprechend ange
 ---
 
 ## Version
-v2.5.2 (Weihnachtsedition) — für **ILIAS 10**
+v2.5.3 (Weihnachtsedition) — für **ILIAS 10**
 
 **Kompiliert gegen ILIAS `v10.13`.**
 
@@ -33,7 +33,7 @@ Dieser Branch ist der Skin `v2.4.2` (ILIAS 10), neu kompiliert gegen ILIAS 10.13
 Weihnachtsedition **»Winterabend am Welfenschloss«**. Er läuft nicht über release-please
 und kommt nie nach `main`.
 
-Ausgerollt wird der Tag **`v2.5.2`** auf diesem Branch: Die Ansible-Rolle nimmt nur Tags
+Ausgerollt wird der Tag **`v2.5.3`** auf diesem Branch: Die Ansible-Rolle nimmt nur Tags
 der Form `vX.Y.Z`, deren Nummer in `version.txt` steht. Die Nummern `v2.4.x` bleiben
 damit für reguläre ILIAS-10-Korrekturen frei. Nach den Feiertagen wird wieder der
 reguläre Tag ausgerollt.
@@ -75,7 +75,7 @@ Die ganze Edition hängt an einer Zeile in `LUH-Style/scss/LUH-Style.scss`:
 
 Zeile entfernen und mit `./update-skin.sh prod` neu kompilieren ergibt wieder den
 regulären Skin. Im Betrieb ist es einfacher, den ausgerollten Stand zu wechseln
-(Tag `v2.5.2` ↔ regulärer Tag).
+(Tag `v2.5.3` ↔ regulärer Tag).
 
 **Grafiken ändern**
 
@@ -151,7 +151,7 @@ cd LUH-Skin
 Beispiel für einen stabilen Release-Tag:
 
 ```bash
-git checkout tags/v2.5.2
+git checkout tags/v2.5.3
 ```
 
 Falls du dich auf dem `main`-Branch befindest, kannst du einfach ein Pull durchführen:

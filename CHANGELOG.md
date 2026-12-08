@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.5.3 (2026-12-08) — Weihnachtsedition, nur Branch `xmas-edition-10`
+
+### Bug Fixes
+
+* **xmas:** die Lichterkette unter der Brotkrumenleiste wird auf langen Seiten nicht mehr
+  von der grünen Linie verdeckt
+
+### Features
+
+* **xmas:** die Lichterkette ist anderthalbmal so groß
+
 ## 2.5.2 (2026-12-07) — Weihnachtsedition, nur Branch `xmas-edition-10`
 
 ### Features

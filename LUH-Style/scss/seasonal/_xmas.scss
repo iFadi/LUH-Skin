@@ -329,9 +329,15 @@ html:lang(en) .il-layout-page-content > div:has(#luhLogin) #luhLogin::after {
 // Breadcrumb bar: a string of lights along its lower edge. (The regular skin paints the
 // castle into every direct child of the content area, so a slice of it also showed up
 // in this bar; the background set here replaces that.)
+// The content area is a flex column, and on a page longer than the window the browser
+// would squeeze this bar back to its regular 33px, which pushes the lime line down over
+// the bulbs. flex-shrink: 0 keeps the room for the lights on every page length.
 .il-layout-page-content > div.breadcrumbs {
-    padding-bottom: 13px;
-    background: url("#{$xmas-img}lights.svg") repeat-x left bottom / 144px 16px;
+    flex-shrink: 0;
+    // The drawing is 144x16; shown at one and a half times that size, so the bulbs
+    // are about 7x9px. The padding is the part of it that hangs below the lime line.
+    padding-bottom: 20px;
+    background: url("#{$xmas-img}lights.svg") repeat-x left bottom / 216px 24px;
 }
 
 // Footer: a snow bank on its top edge.

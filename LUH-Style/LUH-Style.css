@@ -22496,8 +22496,9 @@ html:lang(en) .il-layout-page-content > div:has(#luhLogin) #luhLogin::after {
 }
 
 .il-layout-page-content > div.breadcrumbs {
-  padding-bottom: 13px;
-  background: url("images/xmas/lights.svg") repeat-x left bottom/144px 16px;
+  flex-shrink: 0;
+  padding-bottom: 20px;
+  background: url("images/xmas/lights.svg") repeat-x left bottom/216px 24px;
 }
 
 footer.c-maincontrols__footer {
