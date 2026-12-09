@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5.4 (2026-12-09) — Weihnachtsedition, nur Branch `xmas-edition-10`
+
+### Bug Fixes
+
+* **mail:** das LUH-Logo in Systemmails wird als PNG statt als SVG verschickt, weil
+  Mail-Gateways, die SVG-Anhänge ablehnen, die ganze Mail verworfen haben (wie `v2.4.3`)
+
 ## 2.5.3 (2026-12-08) — Weihnachtsedition, nur Branch `xmas-edition-10`
 
 ### Bug Fixes
