@@ -5,9 +5,9 @@ Dieser Skin wurde dem [LUH-Stil](https://www.uni-hannover.de/) entsprechend ange
 ---
 
 ## Version
-v2.4.3 — für **ILIAS 10** <!-- x-release-please-version -->
+v2.4.4 — für **ILIAS 10** <!-- x-release-please-version -->
 
-**Kompiliert gegen ILIAS `v10.12`.**
+**Kompiliert gegen ILIAS `v10.13`.**
 
 Die ausgelieferte `LUH-Style/LUH-Style.css` **enthält die delos-Basis genau dieser
 ILIAS-Version** – der Skin wird vorkompiliert aus Git deployt (siehe
@@ -93,7 +93,7 @@ cd LUH-Skin
 Beispiel für einen stabilen Release-Tag:
 
 ```bash
-git checkout tags/v2.4.3   # x-release-please-version
+git checkout tags/v2.4.4   # x-release-please-version
 ```
 
 Falls du dich auf dem `main`-Branch befindest, kannst du einfach ein Pull durchführen:
