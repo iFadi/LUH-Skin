@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.4.3](https://github.com/iFadi/LUH-Skin/compare/v2.4.2...v2.4.3) (2026-12-09)
+
+
+### Bug Fixes
+
+* **mail:** send the LUH logo in system mails as PNG instead of SVG, because mail gateways that reject SVG attachments dropped the whole mail
+
 ## [2.4.2](https://github.com/iFadi/LUH-Skin/compare/v2.4.1...v2.4.2) (2026-10-10)
 
 
