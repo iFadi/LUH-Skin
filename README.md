@@ -22,7 +22,8 @@ ILIAS-Update daher `./update-skin.sh prod` ausführen und die neue CSS mitcommit
 > nicht davon abweicht.
 
 > Ältere ILIAS-Versionen bleiben auf ihren Tags erhalten: **ILIAS 10** auf `v2.x`
-> (zuletzt `v2.4.2`), **ILIAS 9** auf `v1.x` (zuletzt `v1.3.0`).
+> (Branch `release_10`, zuletzt `v2.4.4`), **ILIAS 9** auf `v1.x` (zuletzt `v1.3.0`).
+> Siehe [Versionslinien](#-versionslinien).
 
 * [CHANGELOG](CHANGELOG.md)
 
@@ -250,12 +251,37 @@ Releases werden **nicht mehr von Hand getaggt**. Den Ablauf übernimmt
 
 Dieses Release ist für **ILIAS v11.x** vorgesehen (geprüft mit 11.5).
 
-* Für **ILIAS 10** den Tag `v2.4.2` verwenden.
+* Für **ILIAS 10** den neuesten Tag `v2.4.x` verwenden (derzeit `v2.4.4`, kompiliert
+  gegen ILIAS 10.13).
 * Für **ILIAS 9** den Tag `v1.3.0` verwenden.
 
 Von ILIAS 10 nach 11 hat sich an den überschriebenen Vorlagen (Login, WebSSO-Formular,
 Mail) nichts geändert, was den Skin betrifft. Neu abgeleitet werden musste der
 Registrierungs-Patch, und die CSS enthält jetzt die delos-Basis von ILIAS 11.
+
+---
+
+## 🧵 Versionslinien
+
+Der Skin wird für mehrere ILIAS-Versionen parallel gepflegt. Jede Linie hat ihren eigenen
+Branch und ihren eigenen Nummernkreis, damit sich die Tags nicht in die Quere kommen:
+
+| Linie | Branch | Tags | Veröffentlichung |
+| --- | --- | --- | --- |
+| ILIAS 11 | `main` | ab `v3.0.0` | release-please (siehe [Release-Prozess](#-release-prozess)) |
+| ILIAS 10 | `release_10` | `v2.4.x` | von Hand |
+| ILIAS 10, Weihnachtsedition | `xmas-edition-10` | `v2.5.x` | von Hand |
+
+* **release-please läuft nur auf `main`.** Auf den anderen Branches werden `version.txt`,
+  `CHANGELOG.md` und die Versionsangaben in der README von Hand angehoben und der Tag
+  `vX.Y.Z` von Hand gesetzt. Die Nummer in `version.txt` muss zum Tag passen, sonst lehnt
+  die Ansible-Rolle den Stand ab.
+* **Ein Fehler, der mehrere Linien betrifft,** wird in jeder Linie einzeln behoben: per
+  Pull Request nach `main`, per Commit auf `release_10` und – solange sie ausgerollt ist –
+  auf `xmas-edition-10`.
+* **Die Weihnachtsedition** kommt nie nach `main` und nie in ein reguläres Release. Nach
+  den Feiertagen wird wieder der neueste Tag `v2.4.x` ausgerollt.
+* **Einmal gepushte Tags werden nicht verschoben.** Jede Änderung bekommt einen neuen Tag.
 
 ---
 
